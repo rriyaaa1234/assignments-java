@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+  <!-- Create BookRepository Object  bean is Object managed by Spring-->
+
+  <bean id="bookRepository"
+    class="com.library.repository.BookRepository" />
+
+  <!-- Create BookService Object -->
+
+  <bean id="bookService"
+    class="com.library.service.BookService">
+
+    <!-- Inject BookRepository into BookService  <property name="repository"
+                  ref="bookRepository"/>-->
+    <!--this
+    means when we do constructor injection we sue bookservice service=new BookService(repo)Setter
+    Injection
+Constructor Injection-->
+
+    <constructor-arg ref="bookRepository" />
+
+
+  </bean>
+
+</beans>
+<!--Create
+BookRepository object
+Create BookService object allows Spring to inject the dependency.-->
+<!-- flow of execution first jvm starts main() spring loads alpplicatipon.xml spring reads book
+repository create new bookRepository spring reads bookService creates new bookService then its
+injects service.setrepository(repo) then we ask context .getbean() means springs give me book
+srevice object spring runs service.showBook which runs repository.displayBook ,,,book repository is
+called-->
